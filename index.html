@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Piutieee 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff6fa);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  min-height:85vh;
+  background:white;
+  border-radius:25px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  display:none;
+  animation:fade 0.6s ease;
+}
+
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.title{
+  font-family:'Pacifico',cursive;
+  font-size:32px;
+  color:#ff5c9a;
+  margin-bottom:15px;
+}
+
+.text{
+  font-size:16px;
+  line-height:1.6;
+  color:#444;
+}
+
+.instruction{
+  margin-top:10px;
+  font-size:14px;
+  color:#ff5c9a;
+  font-style:italic;
+}
+
+.btn{
+  margin-top:15px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  background:#ff5c9a;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{transform:scale(1.05);}
+
+.hearts{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.hearts span{
+  font-size:44px;
+  margin:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hearts span.clicked{
+  animation:pop 0.4s forwards;
+}
+
+@keyframes pop{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.6);}
+  100%{transform:scale(0);opacity:0;}
+}
+
+/* vintage paper */
+.letter{
+  margin-top:20px;
+  background:#fff4dc;
+  border:2px dashed #e8bfae;
+  padding:18px;
+  border-radius:14px;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  color:#6b3e2e;
+  min-height:60px;
+  display:none;
+  box-shadow:0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* NO button */
+.no-btn{
+  background:#ddd;
+  color:#333;
+}
+
+/* confetti */
+.confetti{
+  font-size:40px;
+  animation:pop 1s infinite alternate;
+}
+
+/* floating hearts */
+.bg-heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:22px;
+  animation:float 8s infinite linear;
+  opacity:0.3;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<15;i++){
+  let h=document.createElement("div");
+  h.className="bg-heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- 1 -->
+<div class="card active" id="c1">
+  <div class="title">Hey piutieee 💗</div>
+  <div class="text">This is a small game 🎮<br>Please play till the end 🫶</div>
+  <button class="btn" onclick="go(2)">Start 👉</button>
+</div>
+
+<!-- 2 -->
+<div class="card" id="c2">
+  <div class="title">Story mode 📖</div>
+  <div class="text">
+    Somehow you became important 💭<br>
+    Somehow you stayed 🤍<br>
+    Somehow you became my only one 🦛
+  </div>
+  <button class="btn" onclick="go(3)">Next 💖</button>
+</div>
+
+<!-- 3 -->
+<div class="card" id="c3">
+  <div class="title">Dear Ahana 💌</div>
+  <div class="text">
+    You call me your headache 🤕<br>
+    You call me cuttu 🧸<br><br>
+    You show me your ego 💅🏻<br>
+    You show me your attitude girl side 😌<br><br>
+    And yes… I love every bit of it 💗<br><br>
+    I love you because I love you.<br>
+    No reason needed 🫶
+  </div>
+  <button class="btn" onclick="go(4)">Continue 💕</button>
+</div>
+
+<!-- 4 GAME -->
+<div class="card" id="c4">
+  <div class="title">Unlock my heart 💖</div>
+  <div class="instruction">
+    Pop each heart to know why I love you 💗 <br> — soumya
+  </div>
+
+  <div class="hearts">
+    <span onclick="tapHeart(this,0)">💗</span>
+    <span onclick="tapHeart(this,1)">💗</span>
+    <span onclick="tapHeart(this,2)">💗</span>
+    <span onclick="tapHeart(this,3)">💗</span>
+    <span onclick="tapHeart(this,4)">💗</span>
+  </div>
+
+  <div class="letter" id="letter"></div>
+
+  <button class="btn" id="final" style="display:none" onclick="go(5)">
+    Final 👉
+  </button>
+</div>
+
+<!-- 5 PROPOSAL -->
+<div class="card" id="c5">
+  <div class="title">One last thing 🥹</div>
+  <div class="text">
+    Hey mam, will you be my Valentine for every year? 💌🌹<br><br>
+    Taaki apko mein miss se mrs. bana pauu… 🫶😌
+  </div>
+
+  <button class="btn" onclick="go(6)">YES 💖</button>
+  <button class="btn no-btn" id="noBtn" onclick="noClicked()">NO 😌</button>
+</div>
+
+<!-- 6 -->
+<div class="card" id="c6">
+  <div class="confetti">🎉💖🎉</div>
+  <div class="title">It’s official 🦛</div>
+  <div class="text">
+    My piutieee chooses me 💗<br>
+    So it’s official that I won the world 🌍<br><br>
+    <b>My world 🦛💖</b>
+  </div>
+</div>
+
+<script>
+let current=1;
+function go(n){
+  document.getElementById("c"+current).classList.remove("active");
+  document.getElementById("c"+n).classList.add("active");
+  current=n;
+}
+
+const reasons=[
+  "I love your smile 😊",
+  "I love your attitude girl personality 😌",
+  "I love your ego 💅🏻 that you show me",
+  "You are the only one for me 🦛",
+  "I love every bit of you 💖"
+];
+
+let heartCount=0;
+function tapHeart(el,i){
+  if(el.classList.contains("clicked")) return;
+  el.classList.add("clicked");
+
+  if(navigator.vibrate){
+    navigator.vibrate(60);
+  }
+
+  const letter=document.getElementById("letter");
+  letter.style.display="block";
+  letter.innerText=reasons[i];
+
+  heartCount++;
+  if(heartCount>=5){
+    document.getElementById("final").style.display="block";
+  }
+}
+
+let noCount=0;
+function noClicked(){
+  noCount++;
+  const btn=document.getElementById("noBtn");
+  if(noCount===1){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*60+"%";
+    btn.style.top=Math.random()*60+"%";
+  }
+  if(noCount>=2){
+    btn.innerText="YES 💖";
+    btn.classList.remove("no-btn");
+    btn.onclick=()=>go(6);
+    btn.style.background="#ff5c9a";
+    btn.style.color="white";
+  }
+}
+</script>
+
+</body>
+</html>
